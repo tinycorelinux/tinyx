@@ -28,6 +28,23 @@ SOFTWARE.
 #include <X11/fonts/font.h>
 #include "closure.h"
 #include <X11/fonts/fontstruct.h>
+#include <X11/fonts/libxfont2.h>
+
+#define QueryGlyphExtents xfont2_query_glyph_extents
+#define QueryTextExtents xfont2_query_text_extents
+#define ParseGlyphCachingMode xfont2_parse_glyph_caching_mode
+#define InitGlyphCaching xfont2_init_glyph_caching
+#define MakeFontPatternCache xfont2_make_font_pattern_cache
+#define FreeFontPatternCache xfont2_free_font_pattern_cache
+#define EmptyFontPatternCache xfont2_empty_font_pattern_cache
+#define CacheFontPattern xfont2_cache_font_pattern
+#define FindCachedFontPattern xfont2_find_cached_font_pattern
+#define RemoveCachedFontPattern xfont2_remove_cached_font_pattern
+#define MakeFontNamesRecord xfont2_make_font_names_record
+#define FreeFontNames xfont2_free_font_names
+#define AddFontNamesName xfont2_add_font_names_name
+#define AllocateFontPrivateIndex xfont2_allocate_font_private_index
+#define _FontSetNewPrivate xfont2_font_set_private
 
 #define NullDIXFontProp ((DIXFontPropPtr)0)
 
@@ -130,21 +147,5 @@ void GetGlyphs(FontPtr     /*font*/,
 		      FontEncoding /*fontEncoding*/,
 		      unsigned long * /*glyphcount*/,
 		      CharInfoPtr * /*glyphs*/);
-
-void QueryGlyphExtents(FontPtr     /*pFont*/,
-			      CharInfoPtr * /*charinfo*/,
-			      unsigned long /*count*/,
-			      ExtentInfoPtr /*info*/);
-
-Bool QueryTextExtents(FontPtr     /*pFont*/,
-			     unsigned long /*count*/,
-			     unsigned char * /*chars*/,
-			     ExtentInfoPtr /*info*/);
-
-Bool ParseGlyphCachingMode(char * /*str*/);
-
-void InitGlyphCaching(void);
-
-void SetGlyphCachingMode(int /*newmode*/);
 
 #endif				/* DIXFONT_H */

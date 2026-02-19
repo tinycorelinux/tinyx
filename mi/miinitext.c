@@ -85,8 +85,8 @@ extern Bool noXFree86BigfontExtension;
 #endif
 extern Bool noXFixesExtension;
 
-#define INITARGS void
-typedef void (*InitExtension)(INITARGS);
+#define void void
+typedef void (*InitExtension)(void);
 
 #define _XSHM_SERVER_
 #include <X11/extensions/shmstr.h>
@@ -100,30 +100,30 @@ typedef void (*InitExtension)(INITARGS);
 #endif
 
 /* FIXME: this whole block of externs should be from the appropriate headers */
-extern void ShmExtensionInit(INITARGS);
-extern void XTestExtensionInit(INITARGS);
-extern void BigReqExtensionInit(INITARGS);
+extern void ShmExtensionInit(void);
+extern void XTestExtensionInit(void);
+extern void BigReqExtensionInit(void);
 #ifdef SCREENSAVER
-extern void ScreenSaverExtensionInit (INITARGS);
+extern void ScreenSaverExtensionInit (void);
 #endif
-extern void SyncExtensionInit(INITARGS);
-extern void XCMiscExtensionInit(INITARGS);
+extern void SyncExtensionInit(void);
+extern void XCMiscExtensionInit(void);
 #ifdef DBE
-extern void DbeExtensionInit(INITARGS);
+extern void DbeExtensionInit(void);
 #endif
 #ifdef XF86BIGFONT
-extern void XFree86BigfontExtensionInit(INITARGS);
+extern void XFree86BigfontExtensionInit(void);
 #endif
 #ifdef DPMSExtension
-extern void DPMSExtensionInit(INITARGS);
+extern void DPMSExtensionInit(void);
 #endif
-extern void RenderExtensionInit(INITARGS);
-extern void RRExtensionInit(INITARGS);
+extern void RenderExtensionInit(void);
+extern void RRExtensionInit(void);
 #ifdef RES
-extern void ResExtensionInit(INITARGS);
+extern void ResExtensionInit(void);
 #endif
-extern void XFixesExtensionInit(INITARGS);
-extern void DamageExtensionInit(INITARGS);
+extern void XFixesExtensionInit(void);
+extern void DamageExtensionInit(void);
 
 /* The following is only a small first step towards run-time
  * configurable extensions.

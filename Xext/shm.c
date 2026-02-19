@@ -208,7 +208,7 @@ CheckForShmSyscall()
 #endif
 
 void
-ShmExtensionInit(INITARGS)
+ShmExtensionInit(void)
 {
     ExtensionEntry *extEntry;
 
