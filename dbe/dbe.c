@@ -52,7 +52,7 @@
 /* GLOBALS */
 
 /* Per-screen initialization functions [init'ed by DbeRegisterFunction()] */
-static Bool (*DbeInitFunct[MAXSCREENS]) ();     /* pScreen, pDbeScreenPriv */
+static Bool (*DbeInitFunct[MAXSCREENS]) (ScreenPtr, DbeScreenPrivPtr);
 
 /* These are static globals copied to DBE's screen private for use by DDX */
 static int dbeScreenPrivIndex;
@@ -116,7 +116,7 @@ DbeValidateBuffer(WindowPtr pWin, XID drawID, Bool dstbuf)
  *****************************************************************************/
 
 void
-DbeRegisterFunction(ScreenPtr pScreen, Bool (*funct) ( /* ??? */ ))
+DbeRegisterFunction(ScreenPtr pScreen, Bool (*funct) (ScreenPtr, DbeScreenPrivPtr))
 {
     int i;
 
