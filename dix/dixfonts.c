@@ -92,7 +92,7 @@ static int size_slept_fpes = 0;
 
 static FontPathElementPtr *slept_fpes = (FontPathElementPtr *) 0;
 
-static FontPatternCachePtr patternCache;
+static xfont2_pattern_cache_ptr patternCache;
 
 _X_EXPORT int
 FontToXError(err)
@@ -1853,17 +1853,150 @@ DeleteClientFontStuff(ClientPtr client)
     }
 }
 
+static int
+xfont2_client_auth_generation(ClientPtr client)
+{
+    return 0;
+}
+
+static Bool
+xfont2_client_signal(ClientPtr client)
+{
+    return ClientSignal(client);
+}
+
+static void
+xfont2_verrorf(const char *f, va_list ap)
+{
+    VErrorF(f, ap);
+}
+
+static int
+xfont2_init_fs_handlers(FontPathElementPtr fpe, FontBlockHandlerProcPtr block_handler)
+{
+    return init_fs_handlers(fpe, (BlockHandlerProcPtr) block_handler);
+}
+
+static int
+xfont2_register_fpe_funcs(const xfont2_fpe_funcs_rec *funcs)
+{
+    return RegisterFPEFunctions(funcs->name_check,
+                                funcs->init_fpe,
+                                funcs->free_fpe,
+                                funcs->reset_fpe,
+                                funcs->open_font,
+                                funcs->close_font,
+                                funcs->list_fonts,
+                                funcs->start_list_fonts_with_info,
+                                funcs->list_next_font_with_info,
+                                (WakeupFpeFunc) funcs->wakeup_fpe,
+                                funcs->client_died,
+                                funcs->load_glyphs,
+                                funcs->start_list_fonts_and_aliases,
+                                funcs->list_next_font_or_alias,
+                                funcs->set_path_hook);
+}
+
+static void
+xfont2_remove_fs_handlers(FontPathElementPtr fpe, FontBlockHandlerProcPtr block_handler, Bool all)
+{
+    remove_fs_handlers(fpe, (BlockHandlerProcPtr) block_handler, all);
+}
+
+static void *
+xfont2_get_server_client(void)
+{
+    return serverClient;
+}
+
+static Atom
+xfont2_make_atom(const char *string, unsigned len, int makeit)
+{
+    return MakeAtom((char *) string, len, (Bool) makeit);
+}
+
+static const char *
+xfont2_name_for_atom(Atom atom)
+{
+    return NameForAtom(atom);
+}
+
+static unsigned long
+xfont2_get_server_generation(void)
+{
+    return serverGeneration;
+}
+
+static int
+xfont2_add_fs_fd(int fd, FontFdHandlerProcPtr handler, void *data)
+{
+    AddEnabledDevice(fd);
+    return 0;
+}
+
+static void
+xfont2_remove_fs_fd(int fd)
+{
+    RemoveEnabledDevice(fd);
+}
+
+static void
+xfont2_adjust_fs_wait_for_delay(void *wt, unsigned long newdelay)
+{
+    AdjustWaitForDelay(wt, newdelay);
+}
+
+static FontPtr
+xfont2_find_old_font(FSID id)
+{
+    return find_old_font((XID) id);
+}
+
+void
+GetGlyphs(FontPtr font, unsigned long count, unsigned char *chars,
+          FontEncoding fontEncoding, unsigned long *glyphcount,
+          CharInfoPtr * glyphs)
+{
+    (*font->get_glyphs) (font, count, chars, fontEncoding, glyphcount, glyphs);
+}
+
+void
+ResetFontPrivateIndex(void)
+{
+}
+
+static const xfont2_client_funcs_rec xfont2_client_funcs = {
+    .version = XFONT2_CLIENT_FUNCS_VERSION,
+    .client_auth_generation = xfont2_client_auth_generation,
+    .client_signal = xfont2_client_signal,
+    .delete_font_client_id = DeleteFontClientID,
+    .verrorf = xfont2_verrorf,
+    .find_old_font = xfont2_find_old_font,
+    .get_client_resolutions = GetClientResolutions,
+    .get_default_point_size = GetDefaultPointSize,
+    .get_new_font_client_id = GetNewFontClientID,
+    .get_time_in_millis = GetTimeInMillis,
+    .init_fs_handlers = xfont2_init_fs_handlers,
+    .register_fpe_funcs = xfont2_register_fpe_funcs,
+    .remove_fs_handlers = xfont2_remove_fs_handlers,
+    .get_server_client = xfont2_get_server_client,
+    .set_font_authorizations = set_font_authorizations,
+    .store_font_client_font = StoreFontClientFont,
+    .make_atom = xfont2_make_atom,
+    .valid_atom = ValidAtom,
+    .name_for_atom = xfont2_name_for_atom,
+    .get_server_generation = xfont2_get_server_generation,
+    .add_fs_fd = xfont2_add_fs_fd,
+    .remove_fs_fd = xfont2_remove_fs_fd,
+    .adjust_fs_wait_for_delay = xfont2_adjust_fs_wait_for_delay,
+};
+
 void
 InitFonts()
 {
     patternCache = MakeFontPatternCache();
 
-    {
-#ifdef KDRIVESERVER
-        BuiltinRegisterFpeFunctions();
-#endif
-        FontFileRegisterFpeFunctions();
-    }
+    xfont2_init(&xfont2_client_funcs);
 }
 
 _X_EXPORT XFONT_LTO
